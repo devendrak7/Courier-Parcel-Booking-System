@@ -19,7 +19,7 @@ public:
     };
 
     Courier(){
-    fileName="bookings.txt";
+        fileName="bookings.txt";
     }
     int calculateCharge(int weight);
     int calculateCharge(int weight, int distance);
@@ -193,6 +193,18 @@ void Courier::bookParcel()
     printReceipt(p);
 }
 
+void Courier::displayMenu()
+{
+    cout<<endl;
+    cout<<"============================================"<<endl;
+    cout<<"          COURIER MANAGEMENT SYSTEM         "<<endl;
+    cout<<"============================================"<<endl;
+    cout<<"1. Book New Parcel"<<endl;
+    cout<<"2. Search Booking by Tracking ID"<<endl;
+    cout<<"3. Exit"<<endl;
+    cout<<"============================================"<<endl;
+}
+
 void Courier::searchBooking()
 {
     ifstream fin(fileName);
@@ -241,18 +253,6 @@ void Courier::searchBooking()
     {
         cout<<endl<<"No booking found with Tracking ID: "<<searchID<<endl;
     }
-}
-
-void Courier::displayMenu()
-{
-    cout<<endl;
-    cout<<"============================================"<<endl;
-    cout<<"          COURIER MANAGEMENT SYSTEM         "<<endl;
-    cout<<"============================================"<<endl;
-    cout<<"1. Book New Parcel"<<endl;
-    cout<<"2. Search Booking by Tracking ID"<<endl;
-    cout<<"3. Exit"<<endl;
-    cout<<"============================================"<<endl;
 }
 
 int main()
