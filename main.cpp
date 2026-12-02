@@ -12,38 +12,45 @@ public:
         string trackingID;
         string customerName;
         int weight, length, width, height;
-        int serviceType;
+        int serviceType; // 1: Local, 2: Domestic, 3: Express
         int distance;
-        int speedClass;
+        int speedClass;  // 1: Standard, 2: Priority, 3: Same-Day
         int charge;
     };
 
     Courier(){
         fileName="bookings.txt";
     }
+
+    // Overloaded functions for charge calculation
     int calculateCharge(int weight);
     int calculateCharge(int weight, int distance);
     int calculateCharge(int weight, int distance, int speedClass);
+
     void bookParcel();
     string generateTrackingID();
     void saveBooking(const Parcel& p);
     void printReceipt(const Parcel& p);
     void displayMenu();
     void searchBooking();
+
 private:
     string fileName;
 };
 
+// Local rate: base 50 + 20/kg
 int Courier::calculateCharge(int weight)
 {
     return 50+(weight*20);
 }
 
+// Domestic rate: base 70 + 15/kg + 0.5/km
 int Courier::calculateCharge(int weight, int distance)
 {
     return 70+(weight*15)+(distance/2);
 }
 
+// Express rate: base 100 + 25/kg + 1/km + speed surcharge
 int Courier::calculateCharge(int weight, int distance, int speedClass)
 {
     int extraCharge=0;
@@ -54,6 +61,7 @@ int Courier::calculateCharge(int weight, int distance, int speedClass)
     return 100+(weight*25)+distance+extraCharge;
 }
 
+// Counts existing records to generate next sequential ID (e.g., CR1001)
 string Courier::generateTrackingID()
 {
     ifstream fin(fileName);
@@ -68,6 +76,7 @@ string Courier::generateTrackingID()
     return "CR"+to_string(1000+count+1);
 }
 
+// Appends record in pipe-delimited format so spaces in names don't break parsing
 void Courier::saveBooking(const Parcel& p)
 {
     ofstream fout(fileName, ios::app);
@@ -133,7 +142,7 @@ void Courier::bookParcel()
     Parcel p;
     cout<<endl<<"========== NEW PARCEL BOOKING =========="<<endl;
     cout<<"Customer Name: ";
-    cin.ignore();
+    cin.ignore(); // Flush leftover newline before getline
     getline(cin, p.customerName);
     while(p.customerName.empty())
     {
@@ -205,6 +214,7 @@ void Courier::displayMenu()
     cout<<"============================================"<<endl;
 }
 
+// Reads '|' separated fields and matches tracking ID
 void Courier::searchBooking()
 {
     ifstream fin(fileName);
